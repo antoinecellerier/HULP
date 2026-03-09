@@ -3,7 +3,9 @@
 
 #include "driver/gpio.h"
 #include "driver/rtc_io.h"
+#ifdef HULP_USE_ADC
 #include "driver/adc.h"
+#endif
 
 #include "hulp_compat.h"
 #include "hulp_types.h"
@@ -35,6 +37,7 @@ typedef enum {
  */
 esp_err_t hulp_configure_pin(gpio_num_t pin, rtc_gpio_mode_t mode, gpio_pull_mode_t pull_mode, uint32_t level);
 
+#ifdef HULP_USE_ADC
 /**
  * Initialise and configure a pin for ULP analog input
  *
@@ -43,6 +46,7 @@ esp_err_t hulp_configure_pin(gpio_num_t pin, rtc_gpio_mode_t mode, gpio_pull_mod
  * width: Bit capture width, one of ADC_WIDTH_BIT_9, ADC_WIDTH_BIT_10, ADC_WIDTH_BIT_11 or ADC_WIDTH_BIT_12
  */
 esp_err_t hulp_configure_analog_pin(gpio_num_t pin, adc_atten_t attenuation, adc_bits_width_t width);
+#endif
 
 /**
  * Prepares GPIOs for use with ULP hardware I2C.
@@ -101,11 +105,13 @@ esp_err_t hulp_register_i2c_slave(uint8_t index, uint8_t address);
  */
 void hulp_peripherals_on(void);
 
+#ifdef HULP_USE_ADC
 /**
  * Prepare the hall effect sensor for the ULP.
  * Sensor uses ADC channels on GPIO_36 (SENS_VP) and GPIO_39 (SENS_VN). Nothing should be externally connected to these pins.
  */
 void hulp_configure_hall_effect_sensor(void);
+#endif
 
 /**
  * Configure the temperature sensor for the ULP
@@ -232,6 +238,7 @@ esp_err_t hulp_configure_pin_int(gpio_num_t gpio_num, gpio_int_type_t intr_type)
  */
 uint32_t hulp_get_fast_clk_freq(void);
 
+#ifdef HULP_USE_ADC
 /**
  * Internal. Do not use directly.
  */
@@ -241,6 +248,7 @@ int hulp_adc_get_periph_index(gpio_num_t pin);
  * Internal. Do not use directly.
  */
 int hulp_adc_get_channel_num(gpio_num_t pin);
+#endif
 
 #ifdef __cplusplus
 }
